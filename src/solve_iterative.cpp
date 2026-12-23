@@ -2,6 +2,14 @@
 
 // [[Rcpp::depends(RcppEigen)]]
 
+#if EIGEN_VERSION_AT_LEAST(5, 0, 0)
+// Use R's RNG for BiCGSTAB restarts.
+template <>
+inline double Eigen::internal::random<double>() {
+  return R::runif(-1.0, 1.0);
+}
+#endif
+
 template <typename Solver, typename MatrixA, typename MatrixB>
 Rcpp::NumericMatrix run_iterative(
   Solver& solver, const MatrixA& a, const MatrixB& b, const MatrixB& x0,

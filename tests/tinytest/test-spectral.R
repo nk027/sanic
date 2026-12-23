@@ -33,7 +33,9 @@ expect_error(eigen2(as.vector(S)), "matrix")
 expect_error(eigen2(tall), "square")
 
 # Singular value decomposition ----------------------------------------------
-for (a in list(G, tall, wide)) {
+# Above Eigen's divide-and-conquer threshold.
+large <- matrix(rnorm(20 * 17), 20, 17)
+for (a in list(G, tall, wide, large)) {
   sv <- svd2(a)
   k <- length(sv$d)
   expect_equal(sv$d, svd(a)$d, tolerance = 1e-8)
@@ -49,9 +51,13 @@ for (a in list(G, tall, wide)) {
 
   sv_jacobi <- svd2(a, type = "Jacobi")
   expect_equal(sv_jacobi$d, svd(a)$d, tolerance = 1e-8)
+  expect_equal(dim(sv_jacobi$u), c(nrow(a), k))
+  expect_equal(dim(sv_jacobi$v), c(ncol(a), k))
 
   sv_jacobi_full <- svd2(a, type = "Jacobi", thin = FALSE)
   expect_equal(sv_jacobi_full$d, svd(a)$d, tolerance = 1e-8)
+  expect_equal(dim(sv_jacobi_full$u), c(nrow(a), nrow(a)))
+  expect_equal(dim(sv_jacobi_full$v), c(ncol(a), ncol(a)))
 
   sv_bdc_values <- svd2(a, vectors = FALSE)
   expect_equal(names(sv_bdc_values), "d")

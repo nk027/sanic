@@ -35,6 +35,16 @@ expect_same(A %*% solve_cg(A_sparse, b, x0 = b, tol = 1e-10, iter = 5),
   b, tolerance = 1e-8)
 expect_same(A %*% solve_cg(A_sparse, B, x0 = B), B, tolerance = 1e-8)
 
+# Trigger a random restart in Eigen 5.
+restart_step <- function() {
+  a <- matrix(c(1e-18, 1, 1, 1), 2)
+  suppressWarnings(solve_cg(a, c(1, 0), precond = 0, iter = 1))
+}
+set.seed(101)
+first_step <- restart_step()
+set.seed(101)
+expect_identical(restart_step(), first_step)
+
 # LSCG ----------------------------------------------------------------------
 expect_same(rect %*% solve_cg(rect_sparse, rect_b, type = "LSCG"),
   rect_b, tolerance = 1e-8)

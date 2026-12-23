@@ -1,3 +1,6 @@
+# v0.1.1, CRAN update
+
+- Fix Eigen 5 compatibility and reproducibility of BiCGSTAB restarts.
 
 # v0.1.0, CRAN update
 
