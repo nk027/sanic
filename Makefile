@@ -43,3 +43,4 @@ upload:
 	go run github.com/gocov/gocov/cmd/gocov@latest upload -format cobertura scratch/coverage.xml
 clean:
 	rm -rf $(PKG)_*.tar.gz $(PKG).Rcheck ..Rcheck $(PKG)_$(VERSION) scratch/coverage.xml
+	rm -f src/*.gcno src/*.gcda

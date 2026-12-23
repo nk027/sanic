@@ -4,6 +4,8 @@
 ^\.Rproj\.user$
 ^deps$
 ^scratch$
+^src/.*\.gcno$
+^src/.*\.gcda$
 ^.*\.Rcheck$
 ^sanic_[0-9].*$
 ^sanic_.*\.tar\.gz$

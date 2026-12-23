@@ -57,5 +57,7 @@ po/*~
 # Compiled C++
 src/*.o
 src/*.so
+src/*.gcno
+src/*.gcda
 src/symbols.rds
 inst/doc

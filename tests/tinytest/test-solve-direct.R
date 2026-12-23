@@ -91,6 +91,11 @@ expect_error(solve_qr(A, "x"), "numeric")
 expect_error(solve_qr(rect, b[-1]), "same number of rows")
 expect_error(solve_qr(A, pivot = 3), "parameters")
 expect_error(solve_qr(A, ordering = 3), "parameters")
+expect_error(solve_chol(A, b[-1]), "same number of rows")
+expect_error(solve_chol(A, B[-1, ]), "same number of rows")
+expect_error(solve_chol(matrix(c(0, 2, 1, 3), 2)), "symmetric")
+expect_error(solve_lu(matrix(numeric(), 0, 0)), "nonempty square")
+expect_error(solve_lu(sparsify(matrix(numeric(), 0, 0))), "nonempty square")
 
 # Automatic direct solver selection -----------------------------------------
 expect_same(solve2(rect, rect_b), solve_qr(rect, rect_b),

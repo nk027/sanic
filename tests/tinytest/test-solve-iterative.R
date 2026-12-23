@@ -31,6 +31,7 @@ expect_same(A %*% solve_cg(A_sparse, Matrix(B, sparse = TRUE)), B,
 expect_same(A %*% solve_cg(A_sparse), diag(5), tolerance = 1e-8)
 expect_same(A %*% solve_cg(A_sparse, b, type = "B", precond = 0),
   b, tolerance = 1e-8)
+expect_same(A %*% solve_cg(A_sparse, b, precond = 2), b, tolerance = 1e-8)
 expect_same(A %*% solve_cg(A_sparse, b, x0 = b, tol = 1e-10, iter = 5),
   b, tolerance = 1e-8)
 expect_same(A %*% solve_cg(A_sparse, B, x0 = B), B, tolerance = 1e-8)
@@ -68,6 +69,8 @@ expect_error(solve_cg(rect_sparse, rect_b, type = "CG"), "square")
 expect_error(solve_cg(A_sparse, b[-1]), "dimensions")
 expect_error(solve_cg(A_sparse, B[-1, ]), "dimensions")
 expect_error(solve_cg(A_sparse, b, x0 = "x"), "guess")
+expect_error(solve_cg(A_sparse, b, x0 = b[-1]), "initial guess")
+expect_error(solve_cg(A_sparse, B, x0 = B[-1, ]), "initial guess")
 expect_error(solve_cg(A_sparse, b, precond = 3), "parameters")
 expect_error(solve_cg(A_sparse, b, tol = -1), "tolerance")
 expect_error(solve_cg(A_sparse, b, iter = -1), "iterations")

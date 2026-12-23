@@ -44,6 +44,16 @@ full_lanczos <- lanczos(as(B, "dgCMatrix"), b = b, iter = 2)
 expect_equal(length(full_lanczos$diagonal), 2L)
 expect_equal(ncol(full_lanczos$Q), 2L)
 
+# Zero tolerance selects Eigen's default machine precision.
+expect_equal(
+  arnoldi(A, b = b, symmetric = FALSE, tol = 0),
+  arnoldi(A, b = b, symmetric = FALSE, tol = .Machine$double.eps)
+)
+expect_equal(
+  lanczos(A, b = b, tol = 0),
+  lanczos(A, b = b, tol = .Machine$double.eps)
+)
+
 # Input validation ----------------------------------------------------------
 expect_error(arnoldi(list(1), b = b, symmetric = FALSE), "sparse")
 expect_error(arnoldi(matrix(1, 2, 3), b = c(1, 2), symmetric = FALSE),
